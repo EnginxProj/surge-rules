@@ -15,3 +15,9 @@ DOMAIN-SUFFIX,gs-loc-cn.apple.com
 DOMAIN-SUFFIX,fpinit.itunes.apple.com
 DOMAIN-SUFFIX,bag.itunes.apple.com
 DOMAIN-SUFFIX,configuration.apple.com
+
+# Cherry-picked from LM-Firefly/Rules Apple.list (2026-12-14 review):
+# the rest of that list is IP-CIDR rules (dropped by domain_only) or
+# domains already covered by the upstreams above.
+DOMAIN-SUFFIX,apple.com.edgekey.net
+DOMAIN-SUFFIX,p-events-delivery.akamaized.net

@@ -25,6 +25,7 @@ import urllib.request
 import yaml
 
 SHRINK_LIMIT = 0.20
+DOMAIN_TYPES = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD"}
 ALLOWED_TYPES = {
     "DOMAIN",
     "DOMAIN-SUFFIX",
@@ -114,12 +115,17 @@ def build_category(name, spec, root):
             if rule:
                 additions.add(rule)
     rules |= additions
+    dropped = 0
+    if spec.get("domain_only"):
+        kept = {r for r in rules if r.split(",", 1)[0] in DOMAIN_TYPES}
+        dropped = len(rules) - len(kept)
+        rules = kept
     missing = removals - rules
     if missing:
         print(f"warning: {name}: exclusions not present upstream: "
               f"{sorted(missing)}", file=sys.stderr)
     rules -= removals
-    return sorted(rules), sources, len(additions), len(removals)
+    return sorted(rules), sources, len(additions), len(removals), dropped
 
 
 def count_previous(path):
@@ -145,7 +151,7 @@ def main():
 
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     for name, spec in config.items():
-        rules, sources, n_add, n_del = build_category(name, spec, root)
+        rules, sources, n_add, n_del, n_drop = build_category(name, spec, root)
         prev = count_previous(
             pathlib.Path(args.previous_dir) / f"{name}.list"
             if args.previous_dir else None
@@ -159,14 +165,15 @@ def main():
             f"# {name} rule set for Surge (RULE-SET, no policy embedded)",
             f"# Generated {now} by scripts/build.py - do not edit by hand",
             f"# Rules: {len(rules)} "
-            f"(custom +{n_add}, exclusions -{n_del})",
+            f"(custom +{n_add}, exclusions -{n_del}, non-domain dropped {n_drop})",
         ]
         header += [f"# Upstream ({count}): {url}" for url, count in sources]
         (out / f"{name}.list").write_text(
             "\n".join(header + rules) + "\n", encoding="utf-8"
         )
         print(f"{name}: {len(rules)} rules "
-              f"(custom +{n_add}, exclusions -{n_del})")
+              f"(custom +{n_add}, exclusions -{n_del}, "
+              f"non-domain dropped {n_drop})")
 
 
 if __name__ == "__main__":

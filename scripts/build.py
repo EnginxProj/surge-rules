@@ -17,6 +17,7 @@ SHRINK_LIMIT compared with the previously published file passed via
 
 import argparse
 import datetime
+import ipaddress
 import pathlib
 import re
 import sys
@@ -74,6 +75,11 @@ def normalize(line, source):
         raise ValueError(f"{source}: invalid domain: {line!r}")
     if not value:
         raise ValueError(f"{source}: empty value: {line!r}")
+    if rtype in ("IP-CIDR", "IP-CIDR6"):
+        # Validate the network and always emit no-resolve, so Surge
+        # never triggers a DNS lookup just to test an IP rule.
+        ipaddress.ip_network(value, strict=False)
+        return f"{rtype},{value},no-resolve"
     return f"{rtype},{value}"
 
 
@@ -120,6 +126,19 @@ def build_category(name, spec, root):
         kept = {r for r in rules if r.split(",", 1)[0] in DOMAIN_TYPES}
         dropped = len(rules) - len(kept)
         rules = kept
+    if spec.get("ip_only"):
+        kept = {r for r in rules
+                if r.split(",", 1)[0] in ("IP-CIDR", "IP-CIDR6")}
+        dropped = len(rules) - len(kept)
+        # Collapse overlapping/adjacent networks: upstream lists often
+        # enumerate hundreds of subnets of a few big blocks.
+        collapsed = set()
+        for version, rtype in ((4, "IP-CIDR"), (6, "IP-CIDR6")):
+            nets = [ipaddress.ip_network(r.split(",", 2)[1])
+                    for r in kept if r.startswith(rtype + ",")]
+            collapsed |= {f"{rtype},{n},no-resolve"
+                          for n in ipaddress.collapse_addresses(nets)}
+        rules = collapsed
     missing = removals - rules
     if missing:
         print(f"warning: {name}: exclusions not present upstream: "
@@ -165,7 +184,7 @@ def main():
             f"# {name} rule set for Surge (RULE-SET, no policy embedded)",
             f"# Generated {now} by scripts/build.py - do not edit by hand",
             f"# Rules: {len(rules)} "
-            f"(custom +{n_add}, exclusions -{n_del}, non-domain dropped {n_drop})",
+            f"(custom +{n_add}, exclusions -{n_del}, filtered out {n_drop})",
         ]
         header += [f"# Upstream ({count}): {url}" for url, count in sources]
         (out / f"{name}.list").write_text(
@@ -173,7 +192,7 @@ def main():
         )
         print(f"{name}: {len(rules)} rules "
               f"(custom +{n_add}, exclusions -{n_del}, "
-              f"non-domain dropped {n_drop})")
+              f"filtered out {n_drop})")
 
 
 if __name__ == "__main__":

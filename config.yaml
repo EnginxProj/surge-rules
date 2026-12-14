@@ -10,3 +10,10 @@ apple:
     - https://ruleset.skk.moe/List/non_ip/apple_services.conf
     - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Apple/Apple_Domain.list
   custom: custom/apple.list
+
+apple-ip:
+  ip_only: true
+  upstream:
+    - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Apple/Apple_All.list
+    - https://ruleset.skk.moe/List/non_ip/apple_services.conf
+  custom: custom/apple-ip.list

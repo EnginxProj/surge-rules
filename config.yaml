@@ -1,0 +1,9 @@
+# Rule set definitions.
+# Each category merges its upstream lists with a custom file into
+# <category>.list on the release branch.
+# Add a category by adding a block here plus custom/<category>.list.
+
+apple:
+  upstream:
+    - https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/apple.txt
+  custom: custom/apple.list

@@ -1,0 +1,8 @@
+# Custom Apple rules, merged into apple.list at build time.
+# One rule per line, Surge RULE-SET syntax without a policy, e.g.:
+#   DOMAIN-SUFFIX,example.com
+#   DOMAIN,exact.example.com
+#   DOMAIN-KEYWORD,example
+# Prefix a rule with ! to remove it from the merged result
+# (useful to drop a rule that comes from an upstream list), e.g.:
+#   !DOMAIN-SUFFIX,example.com

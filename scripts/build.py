@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Merge upstream Surge rule lists with custom rules, per category.
+
+Reads config.yaml, for each category:
+  - downloads every upstream list
+  - merges with the custom file (lines prefixed with ! remove a rule)
+  - normalizes to "TYPE,value" (any trailing policy is dropped,
+    because the policy is assigned in Surge's RULE-SET line)
+  - deduplicates, sorts, validates
+  - writes dist/<category>.list with a provenance header
+
+Fails loudly (non-zero exit, nothing published) if an upstream cannot
+be fetched, a line is malformed, or a category shrinks by more than
+SHRINK_LIMIT compared with the previously published file passed via
+--previous-dir (when given).
+"""
+
+import argparse
+import datetime
+import pathlib
+import re
+import sys
+import urllib.request
+
+import yaml
+
+SHRINK_LIMIT = 0.20
+ALLOWED_TYPES = {
+    "DOMAIN",
+    "DOMAIN-SUFFIX",
+    "DOMAIN-KEYWORD",
+    "DOMAIN-WILDCARD",
+    "IP-CIDR",
+    "IP-CIDR6",
+    "IP-ASN",
+    "GEOIP",
+    "USER-AGENT",
+    "URL-REGEX",
+    "PROCESS-NAME",
+    "DEST-PORT",
+}
+DOMAIN_RE = re.compile(
+    r"^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$"
+)
+
+
+def normalize(line, source):
+    """Return a normalized 'TYPE,value' rule, or None for blank/comment."""
+    line = line.strip()
+    if not line or line.startswith("#") or line.startswith("//"):
+        return None
+    parts = [p.strip() for p in line.split(",")]
+    if len(parts) < 2:
+        raise ValueError(f"{source}: malformed line: {line!r}")
+    rtype, value = parts[0].upper(), parts[1].lower()
+    # parts[2:] would be a policy / options; dropped on purpose.
+    if rtype not in ALLOWED_TYPES:
+        raise ValueError(f"{source}: unknown rule type: {line!r}")
+    if rtype in ("DOMAIN", "DOMAIN-SUFFIX") and not DOMAIN_RE.match(value):
+        raise ValueError(f"{source}: invalid domain: {line!r}")
+    if not value:
+        raise ValueError(f"{source}: empty value: {line!r}")
+    return f"{rtype},{value}"
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "surge-rules-build"})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        return resp.read().decode("utf-8", errors="strict")
+
+
+def parse(text, source):
+    rules = set()
+    for raw in text.splitlines():
+        rule = normalize(raw, source)
+        if rule:
+            rules.add(rule)
+    return rules
+
+
+def build_category(name, spec, root):
+    rules = set()
+    sources = []
+    for url in spec.get("upstream", []):
+        got = parse(fetch(url), url)
+        if not got:
+            raise ValueError(f"{name}: upstream returned no rules: {url}")
+        sources.append((url, len(got)))
+        rules |= got
+
+    custom_path = root / spec["custom"]
+    additions, removals = set(), set()
+    for raw in custom_path.read_text(encoding="utf-8").splitlines():
+        stripped = raw.strip()
+        if stripped.startswith("!"):
+            rule = normalize(stripped[1:], str(custom_path))
+            if rule:
+                removals.add(rule)
+        else:
+            rule = normalize(raw, str(custom_path))
+            if rule:
+                additions.add(rule)
+    rules |= additions
+    missing = removals - rules
+    if missing:
+        print(f"warning: {name}: exclusions not present upstream: "
+              f"{sorted(missing)}", file=sys.stderr)
+    rules -= removals
+    return sorted(rules), sources, len(additions), len(removals)
+
+
+def count_previous(path):
+    if not path or not path.exists():
+        return None
+    return sum(
+        1 for line in path.read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.startswith("#")
+    )
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=".")
+    ap.add_argument("--out", default="dist")
+    ap.add_argument("--previous-dir", default=None,
+                    help="dir with currently published lists, for shrink guard")
+    args = ap.parse_args()
+    root = pathlib.Path(args.root)
+    out = root / args.out
+    out.mkdir(parents=True, exist_ok=True)
+    config = yaml.safe_load((root / "config.yaml").read_text(encoding="utf-8"))
+
+    now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    for name, spec in config.items():
+        rules, sources, n_add, n_del = build_category(name, spec, root)
+        prev = count_previous(
+            pathlib.Path(args.previous_dir) / f"{name}.list"
+            if args.previous_dir else None
+        )
+        if prev and len(rules) < prev * (1 - SHRINK_LIMIT):
+            raise SystemExit(
+                f"{name}: shrank from {prev} to {len(rules)} rules "
+                f"(> {SHRINK_LIMIT:.0%}); refusing to publish"
+            )
+        header = [
+            f"# {name} rule set for Surge (RULE-SET, no policy embedded)",
+            f"# Generated {now} by scripts/build.py - do not edit by hand",
+            f"# Rules: {len(rules)} "
+            f"(custom +{n_add}, exclusions -{n_del})",
+        ]
+        header += [f"# Upstream ({count}): {url}" for url, count in sources]
+        (out / f"{name}.list").write_text(
+            "\n".join(header + rules) + "\n", encoding="utf-8"
+        )
+        print(f"{name}: {len(rules)} rules "
+              f"(custom +{n_add}, exclusions -{n_del})")
+
+
+if __name__ == "__main__":
+    main()

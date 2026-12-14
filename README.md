@@ -17,7 +17,7 @@ contain no policy.
 
 | Category | Upstream | Custom |
 |---|---|---|
-| `apple` | Loyalsoldier/surge-rules `apple.txt` | `custom/apple.list` |
+| `apple` | blackmatrix7 `Apple_All.list` + `Apple_Domain.list`, Sukka `apple_services.conf` | `custom/apple.list` |
 
 ## How it works
 

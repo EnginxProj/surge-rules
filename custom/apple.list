@@ -6,3 +6,12 @@
 # Prefix a rule with ! to remove it from the merged result
 # (useful to drop a rule that comes from an upstream list), e.g.:
 #   !DOMAIN-SUFFIX,example.com
+
+# Apple domains seen rejected by the sing-box CN-reject route on palm
+# (2026-12-14 log check). Kept here explicitly so they stay direct
+# even if an upstream list drops them.
+DOMAIN-SUFFIX,ocsp2.apple.com
+DOMAIN-SUFFIX,gs-loc-cn.apple.com
+DOMAIN-SUFFIX,fpinit.itunes.apple.com
+DOMAIN-SUFFIX,bag.itunes.apple.com
+DOMAIN-SUFFIX,configuration.apple.com

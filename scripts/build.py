@@ -40,7 +40,8 @@ ALLOWED_TYPES = {
     "DEST-PORT",
 }
 DOMAIN_RE = re.compile(
-    r"^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$"
+    r"^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+"
+    r"([a-z]{2,}|xn--[a-z0-9-]+)$"
 )
 
 
@@ -49,6 +50,18 @@ def normalize(line, source):
     line = line.strip()
     if not line or line.startswith("#") or line.startswith("//"):
         return None
+    # DOMAIN-SET style lines: ".example.com" is a suffix match,
+    # a bare "example.com" is an exact match.
+    if "," not in line:
+        if line.startswith("."):
+            value = line[1:].lower()
+            if not DOMAIN_RE.match(value):
+                raise ValueError(f"{source}: invalid domain: {line!r}")
+            return f"DOMAIN-SUFFIX,{value}"
+        value = line.lower()
+        if not DOMAIN_RE.match(value):
+            raise ValueError(f"{source}: invalid domain: {line!r}")
+        return f"DOMAIN,{value}"
     parts = [p.strip() for p in line.split(",")]
     if len(parts) < 2:
         raise ValueError(f"{source}: malformed line: {line!r}")

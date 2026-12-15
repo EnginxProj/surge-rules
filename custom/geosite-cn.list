@@ -1,0 +1,4 @@
+# Custom adjustments for geosite-cn (upstream: Sleepstars geosite/CN,
+# Loyalsoldier data). Add DOMAIN-SUFFIX/DOMAIN rules here, or prefix
+# with ! to remove a misclassified upstream rule, e.g.:
+#   !DOMAIN-SUFFIX,example.com

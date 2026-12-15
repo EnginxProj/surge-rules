@@ -1,0 +1,3 @@
+# Custom adjustments for geoip-cn (upstream: Sleepstars geoip/CN,
+# Loyalsoldier data). Add IP-CIDR/IP-CIDR6 rules here, or prefix
+# with ! to remove an upstream range.

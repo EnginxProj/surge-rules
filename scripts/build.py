@@ -45,6 +45,12 @@ DOMAIN_RE = re.compile(
     r"^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+"
     r"([a-z]{2,}|xn--[a-z0-9-]+)$"
 )
+# A DOMAIN-SUFFIX may also be a bare TLD (e.g. "cn", "alibaba" from
+# geosite lists), matching every domain under that TLD.
+SUFFIX_RE = re.compile(
+    r"^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)*"
+    r"([a-z]{2,}|xn--[a-z0-9-]+)$"
+)
 
 
 def normalize(line, source):
@@ -57,7 +63,7 @@ def normalize(line, source):
     if "," not in line:
         if line.startswith("."):
             value = line[1:].lower()
-            if not DOMAIN_RE.match(value):
+            if not SUFFIX_RE.match(value):
                 raise ValueError(f"{source}: invalid domain: {line!r}")
             return f"DOMAIN-SUFFIX,{value}"
         value = line.lower()
@@ -71,7 +77,9 @@ def normalize(line, source):
     # parts[2:] would be a policy / options; dropped on purpose.
     if rtype not in ALLOWED_TYPES:
         raise ValueError(f"{source}: unknown rule type: {line!r}")
-    if rtype in ("DOMAIN", "DOMAIN-SUFFIX") and not DOMAIN_RE.match(value):
+    if rtype == "DOMAIN" and not DOMAIN_RE.match(value):
+        raise ValueError(f"{source}: invalid domain: {line!r}")
+    if rtype == "DOMAIN-SUFFIX" and not SUFFIX_RE.match(value):
         raise ValueError(f"{source}: invalid domain: {line!r}")
     if not value:
         raise ValueError(f"{source}: empty value: {line!r}")

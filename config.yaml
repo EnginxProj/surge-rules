@@ -22,3 +22,19 @@ apple-ip:
 # sing-box CN-reject log. No upstream on purpose.
 cn-leaks:
   custom: custom/cn-leaks.list
+
+# Mainland domain set, same Loyalsoldier data family as the sing-box
+# geosite-cn reject list on palm/pro.wee, converted for Surge by
+# Sleepstars (github.com/Sleepstars/Surge-Geosite-Enhance).
+geosite-cn:
+  domain_only: true
+  upstream:
+    - https://direct.sleepstars.de/geosite/CN
+  custom: custom/geosite-cn.list
+
+# Mainland IP ranges, same source family as above.
+geoip-cn:
+  ip_only: true
+  upstream:
+    - https://direct.sleepstars.de/geoip/CN
+  custom: custom/geoip-cn.list

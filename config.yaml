@@ -20,5 +20,5 @@ apple-ip:
 
 # Manual-only: mainland domains caught leaking to the proxy by the
 # sing-box CN-reject log. No upstream on purpose.
-国内漏网之鱼:
-  custom: custom/国内漏网之鱼.list
+cn-leaks:
+  custom: custom/cn-leaks.list

@@ -38,3 +38,10 @@ geoip-cn:
   upstream:
     - https://direct.sleepstars.de/geoip/CN
   custom: custom/geoip-cn.list
+
+# LAN / private ranges, reverse-DNS and router admin domains,
+# Tailscale (ts.net, 100.64.0.0/10). Mixed domain + IP on purpose.
+lan:
+  upstream:
+    - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Lan/Lan.list
+  custom: custom/lan.list

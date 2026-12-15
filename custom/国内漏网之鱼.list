@@ -1,0 +1,11 @@
+# 国内漏网之鱼：人工维护的国内直连域名，不合并任何上游。
+# 来源：palm/pro.wee sing-box CN 拦截日志里被拦下的大陆目标，
+# 说明本地分流漏放了它们；加进这里走 DIRECT 后就不会再到服务端。
+# 一行一条 Surge RULE-SET 语法（不带策略），! 前缀表示移除。
+
+# 2026-12-15 09:00 复查（窗口 12-14 17:49 清日志起约 15 小时）palm 拦截：
+# cn.pool.ntp.org ×1、api-hk.senmuse.com ×2、security.xiaojukeji.com ×1
+# 按主域名后缀收录，覆盖同域其他子域名（如 hk.pool.ntp.org）。
+DOMAIN-SUFFIX,pool.ntp.org
+DOMAIN-SUFFIX,senmuse.com
+DOMAIN-SUFFIX,xiaojukeji.com

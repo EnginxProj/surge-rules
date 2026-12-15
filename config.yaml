@@ -17,3 +17,8 @@ apple-ip:
     - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Apple/Apple_All.list
     - https://ruleset.skk.moe/List/non_ip/apple_services.conf
   custom: custom/apple-ip.list
+
+# Manual-only: mainland domains caught leaking to the proxy by the
+# sing-box CN-reject log. No upstream on purpose.
+国内漏网之鱼:
+  custom: custom/国内漏网之鱼.list

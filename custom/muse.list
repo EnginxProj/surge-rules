@@ -1,3 +1,18 @@
 # Custom Muse AI rules, merged into muse.list at build time.
 # One rule per line, Surge RULE-SET syntax without a policy.
 # Prefix a rule with ! to remove it from the merged result.
+
+# Meta account/social domains cherry-picked from mulanshan/surge
+# social.list (2026-12-15); only the ones the juner922 upstream
+# does not already cover. X/Reddit/Discord from that file excluded.
+DOMAIN-SUFFIX,fb.me
+DOMAIN-SUFFIX,fbmessenger.com
+DOMAIN-SUFFIX,tfbnw.net
+DOMAIN-SUFFIX,accountkit.com
+DOMAIN-SUFFIX,instagr.am
+DOMAIN-SUFFIX,ig.me
+DOMAIN-SUFFIX,threads.net
+DOMAIN-SUFFIX,threads.com
+DOMAIN-SUFFIX,wa.me
+DOMAIN-SUFFIX,oculus.com
+DOMAIN-SUFFIX,oculuscdn.com

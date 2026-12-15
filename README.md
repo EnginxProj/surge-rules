@@ -36,7 +36,7 @@ FINAL,<proxy policy group>
 | `apple-ip` | Apple IP ranges extracted from the apple upstreams, `no-resolve` | same as `apple` | `custom/apple-ip.list` |
 | `geosite-cn` | Mainland domains (Loyalsoldier data, same family as the sing-box server-side reject list) | Sleepstars `direct.sleepstars.de/geosite/CN` | `custom/geosite-cn.list` |
 | `geoip-cn` | Mainland IP ranges, `no-resolve` | Sleepstars `direct.sleepstars.de/geoip/CN` | `custom/geoip-cn.list` |
-| `muse` | Meta Muse AI domains (app, cloud VM infra, privacy gateway) plus Meta account/social dependencies; point at a proxy policy | juner922 `muse-loon-rules` `MuseAI.list` | `custom/muse.list` |
+| `muse` | Meta Muse AI domains (app, cloud VM infra, privacy gateway) plus Meta account/social dependencies; point at a proxy policy | juner922 `muse-loon-rules` `MuseAI.list`, VPSDance `ai-proxy-rules` `meta-ai.list` | `custom/muse.list` |
 
 ## How it works
 

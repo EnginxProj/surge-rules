@@ -48,10 +48,12 @@ lan:
 
 # Meta Muse AI domains (core app, cloud VM infra, privacy gateway)
 # plus the Meta account/social domains it depends on.
-# Upstream is a single-commit snapshot (2026-09-29); custom file is
-# where new domains go when Surge logs show them.
+# juner922 is a single-commit snapshot (2026-09-29); VPSDance
+# meta-ai is daily-synced and tracks new Meta AI domains. Custom
+# file is where new domains go when Surge logs show them.
 muse:
   domain_only: true
   upstream:
     - https://raw.githubusercontent.com/juner922/muse-loon-rules/main/MuseAI.list
+    - https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/loon/meta-ai.list
   custom: custom/muse.list

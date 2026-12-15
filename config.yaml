@@ -45,3 +45,13 @@ lan:
   upstream:
     - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Lan/Lan.list
   custom: custom/lan.list
+
+# Meta Muse AI domains (core app, cloud VM infra, privacy gateway)
+# plus the Meta account/social domains it depends on.
+# Upstream is a single-commit snapshot (2026-09-29); custom file is
+# where new domains go when Surge logs show them.
+muse:
+  domain_only: true
+  upstream:
+    - https://raw.githubusercontent.com/juner922/muse-loon-rules/main/MuseAI.list
+  custom: custom/muse.list

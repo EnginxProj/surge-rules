@@ -1,0 +1,3 @@
+# Custom Muse AI rules, merged into muse.list at build time.
+# One rule per line, Surge RULE-SET syntax without a policy.
+# Prefix a rule with ! to remove it from the merged result.

@@ -9,3 +9,8 @@
 DOMAIN-SUFFIX,pool.ntp.org
 DOMAIN-SUFFIX,senmuse.com
 DOMAIN-SUFFIX,xiaojukeji.com
+
+# 2026-12-16 早间复查 palm 拦截：chat.ch2.one ×61（geoip-cn，
+# 域名不在 geosite-cn 但解析到腾讯云国内 IP）。Chatwoot 客服
+# 挂件后端，疑似某应用内嵌；按子域名后缀收录，不扩大到 ch2.one。
+DOMAIN-SUFFIX,chat.ch2.one

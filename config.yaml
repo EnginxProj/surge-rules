@@ -78,4 +78,14 @@ google:
   upstream:
     - https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Surge/Google/Google.list
     - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Google/Google.list
+    - https://direct.sleepstars.de/geosite/GOOGLE
   custom: custom/google.list
+
+# Google IP ranges incl. GCP cloud ranges - broad by nature,
+# third-party sites hosted on GCP match too. Separate category
+# so placement/policy is an explicit choice.
+google-ip:
+  ip_only: true
+  upstream:
+    - https://direct.sleepstars.de/geoip/GOOGLE
+  custom: custom/google-ip.list

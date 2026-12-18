@@ -23,6 +23,7 @@ RULE-SET,https://raw.githubusercontent.com/EnginxProj/surge-rules/release/muse.l
 RULE-SET,https://raw.githubusercontent.com/EnginxProj/surge-rules/release/telegram.list,<proxy policy group>,update-interval=86400
 RULE-SET,https://raw.githubusercontent.com/EnginxProj/surge-rules/release/google.list,<proxy policy group>,update-interval=86400
 # optional, broad GCP ranges: RULE-SET,https://raw.githubusercontent.com/EnginxProj/surge-rules/release/google-ip.list,<proxy policy group>,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/EnginxProj/surge-rules/release/microsoft.list,<proxy policy group>,update-interval=86400
 # other existing proxy rules go here
 RULE-SET,https://raw.githubusercontent.com/EnginxProj/surge-rules/release/geosite-cn.list,DIRECT,update-interval=86400
 RULE-SET,https://raw.githubusercontent.com/EnginxProj/surge-rules/release/geoip-cn.list,DIRECT,update-interval=86400
@@ -39,6 +40,7 @@ FINAL,<proxy policy group>
 | `apple-ip` | Apple IP ranges extracted from the apple upstreams, `no-resolve` | same as `apple` | `custom/apple-ip.list` |
 | `geosite-cn` | Mainland domains (Loyalsoldier data, same family as the sing-box server-side reject list) | Sleepstars `direct.sleepstars.de/geosite/CN` | `custom/geosite-cn.list` |
 | `geoip-cn` | Mainland IP ranges, `no-resolve` | Sleepstars `direct.sleepstars.de/geoip/CN`, Sukka `china_ip.conf` | `custom/geoip-cn.list` |
+| `microsoft` | Microsoft full suite incl. GitHub; point at a proxy policy | SynlenceLab `SynlenceRule` Microsoft (Surge), Sleepstars `geosite/MICROSOFT` | `custom/microsoft.list` |
 | `google-ip` | Google IP ranges incl. GCP (broad: third-party sites on GCP match too); `no-resolve`, place deliberately | Sleepstars `geoip/GOOGLE` | `custom/google-ip.list` |
 | `google` | Google full suite incl. YouTube core domains; must precede `geosite-cn`; point at a proxy policy | SynlenceLab `SynlenceRule` Google (Surge), blackmatrix7 `Google.list`, Sleepstars `geosite/GOOGLE` | `custom/google.list` |
 | `telegram` | Telegram domains, DC IP ranges (clients connect by IP) and process names; point at a proxy policy | SynlenceLab `SynlenceRule` Telegram (Surge), Sukka `telegram.conf` (domain + IP) | `custom/telegram.list` |

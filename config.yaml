@@ -89,3 +89,13 @@ google-ip:
   upstream:
     - https://direct.sleepstars.de/geoip/GOOGLE
   custom: custom/google-ip.list
+
+# Microsoft full suite (Office, Outlook, Bing, Azure, Xbox,
+# OneDrive, GitHub). SynlenceLab rebuilds daily; Sleepstars is
+# Loyalsoldier geosite data. Sukka/dler/blackmatrix7 evaluated
+# 2026-12-18: near-zero increment over these two.
+microsoft:
+  upstream:
+    - https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Surge/Microsoft/Microsoft.list
+    - https://direct.sleepstars.de/geosite/MICROSOFT
+  custom: custom/microsoft.list

@@ -36,7 +36,7 @@ FINAL,<proxy policy group>
 | `apple` | Apple domains, domain rules only | blackmatrix7 `Apple_All.list` + `Apple_Domain.list`, Sukka `apple_services.conf` | `custom/apple.list` |
 | `apple-ip` | Apple IP ranges extracted from the apple upstreams, `no-resolve` | same as `apple` | `custom/apple-ip.list` |
 | `geosite-cn` | Mainland domains (Loyalsoldier data, same family as the sing-box server-side reject list) | Sleepstars `direct.sleepstars.de/geosite/CN` | `custom/geosite-cn.list` |
-| `geoip-cn` | Mainland IP ranges, `no-resolve` | Sleepstars `direct.sleepstars.de/geoip/CN` | `custom/geoip-cn.list` |
+| `geoip-cn` | Mainland IP ranges, `no-resolve` | Sleepstars `direct.sleepstars.de/geoip/CN`, Sukka `china_ip.conf` | `custom/geoip-cn.list` |
 | `telegram` | Telegram domains, DC IP ranges (clients connect by IP) and process names; point at a proxy policy | SynlenceLab `SynlenceRule` Telegram (Surge), Sukka `telegram.conf` (domain + IP) | `custom/telegram.list` |
 | `muse` | Meta Muse AI domains (app, cloud VM infra, privacy gateway) plus Meta account/social dependencies; point at a proxy policy | juner922 `muse-loon-rules` `MuseAI.list`, VPSDance `ai-proxy-rules` `meta-ai.list` | `custom/muse.list` |
 

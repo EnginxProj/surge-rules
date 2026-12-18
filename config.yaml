@@ -37,6 +37,7 @@ geoip-cn:
   ip_only: true
   upstream:
     - https://direct.sleepstars.de/geoip/CN
+    - https://ruleset.skk.moe/List/ip/china_ip.conf
   custom: custom/geoip-cn.list
 
 # LAN / private ranges, reverse-DNS and router admin domains,

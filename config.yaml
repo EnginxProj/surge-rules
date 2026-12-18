@@ -69,3 +69,13 @@ telegram:
     - https://ruleset.skk.moe/List/non_ip/telegram.conf
     - https://ruleset.skk.moe/List/ip/telegram.conf
   custom: custom/telegram.list
+
+# Google full suite (incl. YouTube core domains, Gemini via
+# google.com/googleapis.com suffixes). Mixed-type on purpose.
+# SynlenceLab rebuilds daily,口径与 sing-box 服务端 geosite-google
+# 一致; blackmatrix7 archived 2026-10, kept as second source.
+google:
+  upstream:
+    - https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Surge/Google/Google.list
+    - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Google/Google.list
+  custom: custom/google.list

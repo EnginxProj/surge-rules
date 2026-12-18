@@ -90,6 +90,10 @@ def normalize(line, source):
         raise ValueError(f"{source}: invalid domain: {line!r}")
     if not value:
         raise ValueError(f"{source}: empty value: {line!r}")
+    if rtype in ("URL-REGEX", "USER-AGENT", "PROCESS-NAME"):
+        # Values may contain commas (regex quantifiers) and case
+        # matters; keep everything after the first comma verbatim.
+        return f"{rtype},{line.split(',', 1)[1].strip()}"
     if rtype in ("IP-CIDR", "IP-CIDR6"):
         # Validate the network and always emit no-resolve, so Surge
         # never triggers a DNS lookup just to test an IP rule.

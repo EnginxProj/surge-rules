@@ -1,0 +1,3 @@
+# google 类别的人工补充：上游 SynlenceLab + blackmatrix7 之外，
+# 从 Surge 日志里发现的 Google 相关域名往这里加。
+# 一行一条 Surge RULE-SET 语法（不带策略），! 前缀表示移除。

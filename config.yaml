@@ -99,3 +99,25 @@ microsoft:
     - https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Surge/Microsoft/Microsoft.list
     - https://direct.sleepstars.de/geosite/MICROSOFT
   custom: custom/microsoft.list
+
+# OpenAI (ChatGPT, Sora). Sleepstars only: SynlenceLab's list
+# bundles third-party suffixes (stripe.com, auth0.com, segment.io)
+# that would bind unrelated traffic to this policy.
+openai:
+  upstream:
+    - https://direct.sleepstars.de/geosite/OPENAI
+  custom: custom/openai.list
+
+# Claude / Anthropic. Both upstreams carry identical content.
+claude:
+  upstream:
+    - https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Surge/Claude/Claude.list
+    - https://direct.sleepstars.de/geosite/ANTHROPIC
+  custom: custom/claude.list
+
+# xAI / Grok. Only Sleepstars publishes a list; 5 domains is
+# the full set.
+xai:
+  upstream:
+    - https://direct.sleepstars.de/geosite/XAI
+  custom: custom/xai.list

@@ -20,6 +20,7 @@ RULE-SET,https://raw.githubusercontent.com/EnginxProj/surge-rules/release/cn-lea
 RULE-SET,https://raw.githubusercontent.com/EnginxProj/surge-rules/release/apple.list,DIRECT,update-interval=86400
 RULE-SET,https://raw.githubusercontent.com/EnginxProj/surge-rules/release/apple-ip.list,DIRECT,update-interval=86400
 RULE-SET,https://raw.githubusercontent.com/EnginxProj/surge-rules/release/muse.list,<proxy policy group>,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/EnginxProj/surge-rules/release/telegram.list,<proxy policy group>,update-interval=86400
 # existing proxy rules (e.g. Google) go here
 RULE-SET,https://raw.githubusercontent.com/EnginxProj/surge-rules/release/geosite-cn.list,DIRECT,update-interval=86400
 RULE-SET,https://raw.githubusercontent.com/EnginxProj/surge-rules/release/geoip-cn.list,DIRECT,update-interval=86400
@@ -36,6 +37,7 @@ FINAL,<proxy policy group>
 | `apple-ip` | Apple IP ranges extracted from the apple upstreams, `no-resolve` | same as `apple` | `custom/apple-ip.list` |
 | `geosite-cn` | Mainland domains (Loyalsoldier data, same family as the sing-box server-side reject list) | Sleepstars `direct.sleepstars.de/geosite/CN` | `custom/geosite-cn.list` |
 | `geoip-cn` | Mainland IP ranges, `no-resolve` | Sleepstars `direct.sleepstars.de/geoip/CN` | `custom/geoip-cn.list` |
+| `telegram` | Telegram domains, DC IP ranges (clients connect by IP) and process names; point at a proxy policy | SynlenceLab `SynlenceRule` Telegram (Surge), Sukka `telegram.conf` (domain + IP) | `custom/telegram.list` |
 | `muse` | Meta Muse AI domains (app, cloud VM infra, privacy gateway) plus Meta account/social dependencies; point at a proxy policy | juner922 `muse-loon-rules` `MuseAI.list`, VPSDance `ai-proxy-rules` `meta-ai.list` | `custom/muse.list` |
 
 ## How it works

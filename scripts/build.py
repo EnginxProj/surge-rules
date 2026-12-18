@@ -70,6 +70,13 @@ def normalize(line, source):
         if not DOMAIN_RE.match(value):
             raise ValueError(f"{source}: invalid domain: {line!r}")
         return f"DOMAIN,{value}"
+    # Logical OR of IP-ASN rules (SynlenceLab Surge format) expands
+    # to individual IP-ASN rules, equivalent inside a RULE-SET.
+    if line.upper().startswith("OR,"):
+        asns = re.findall(r"IP-ASN,(\d+)", line, re.I)
+        if asns and len(asns) == line.upper().count("IP-ASN"):
+            return "\n".join(f"IP-ASN,{a}" for a in asns)
+        raise ValueError(f"{source}: unsupported logical rule: {line!r}")
     parts = [p.strip() for p in line.split(",")]
     if len(parts) < 2:
         raise ValueError(f"{source}: malformed line: {line!r}")
@@ -102,7 +109,7 @@ def parse(text, source):
     for raw in text.splitlines():
         rule = normalize(raw, source)
         if rule:
-            rules.add(rule)
+            rules.update(rule.split("\n"))
     return rules
 
 

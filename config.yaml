@@ -57,3 +57,14 @@ muse:
     - https://raw.githubusercontent.com/juner922/muse-loon-rules/main/MuseAI.list
     - https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/loon/meta-ai.list
   custom: custom/muse.list
+
+# Telegram: domains + DC IP ranges + process names. Clients connect
+# to DCs by IP, so this category is mixed-type on purpose.
+# SynlenceLab rebuilds daily from live upstreams; Sukka is the
+# curated cross-check (domain file + IP file).
+telegram:
+  upstream:
+    - https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Surge/Telegram/Telegram.list
+    - https://ruleset.skk.moe/List/non_ip/telegram.conf
+    - https://ruleset.skk.moe/List/ip/telegram.conf
+  custom: custom/telegram.list

@@ -1,0 +1,9 @@
+# xai rule set for Surge (RULE-SET, no policy embedded)
+# Generated 2026-12-19 01:28 UTC by scripts/build.py - do not edit by hand
+# Rules: 5 (custom +0, exclusions -0, filtered out 0)
+# Upstream (5): https://direct.sleepstars.de/geosite/XAI
+DOMAIN-SUFFIX,grok.com
+DOMAIN-SUFFIX,grok.x.com
+DOMAIN-SUFFIX,grokbot.com
+DOMAIN-SUFFIX,grokipedia.com
+DOMAIN-SUFFIX,x.ai

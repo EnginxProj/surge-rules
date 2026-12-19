@@ -1,0 +1,7 @@
+# cn-leaks rule set for Surge (RULE-SET, no policy embedded)
+# Generated 2026-12-19 01:28 UTC by scripts/build.py - do not edit by hand
+# Rules: 4 (custom +4, exclusions -0, filtered out 0)
+DOMAIN-SUFFIX,chat.ch2.one
+DOMAIN-SUFFIX,pool.ntp.org
+DOMAIN-SUFFIX,senmuse.com
+DOMAIN-SUFFIX,xiaojukeji.com

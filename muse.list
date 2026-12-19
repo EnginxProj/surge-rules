@@ -1,0 +1,48 @@
+# muse rule set for Surge (RULE-SET, no policy embedded)
+# Generated 2026-12-19 01:28 UTC by scripts/build.py - do not edit by hand
+# Rules: 43 (custom +11, exclusions -0, filtered out 0)
+# Upstream (24): https://raw.githubusercontent.com/juner922/muse-loon-rules/main/MuseAI.list
+# Upstream (13): https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/loon/meta-ai.list
+DOMAIN,ai.developer.meta.com
+DOMAIN,developer.meta.com
+DOMAIN,hatch.ecto1.ai
+DOMAIN,llama.developer.meta.com
+DOMAIN,meta-ohttp-config-prod.fastly-edge.com
+DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
+DOMAIN,meta.hpke-keys.privacy-gateway.cloudflare.com
+DOMAIN,meta.privacy-gateway.cloudflare.com
+DOMAIN,node.hatch.one
+DOMAIN-SUFFIX,accountkit.com
+DOMAIN-SUFFIX,ai.meta.com
+DOMAIN-SUFFIX,aidemos.meta.com
+DOMAIN-SUFFIX,atmeta.com
+DOMAIN-SUFFIX,cdninstagram.com
+DOMAIN-SUFFIX,ecto1usercontent.com
+DOMAIN-SUFFIX,facebook.com
+DOMAIN-SUFFIX,facebook.net
+DOMAIN-SUFFIX,fb.com
+DOMAIN-SUFFIX,fb.me
+DOMAIN-SUFFIX,fbcdn.net
+DOMAIN-SUFFIX,fbmessenger.com
+DOMAIN-SUFFIX,fbpigeon.com
+DOMAIN-SUFFIX,fbsbx.com
+DOMAIN-SUFFIX,ig.me
+DOMAIN-SUFFIX,instagr.am
+DOMAIN-SUFFIX,instagram.com
+DOMAIN-SUFFIX,llama.com
+DOMAIN-SUFFIX,llamameta.net
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,meta.com
+DOMAIN-SUFFIX,metaaiusercontent.com
+DOMAIN-SUFFIX,metaaivm.com
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,museai.com
+DOMAIN-SUFFIX,oculus.com
+DOMAIN-SUFFIX,oculuscdn.com
+DOMAIN-SUFFIX,tfbnw.net
+DOMAIN-SUFFIX,threads.com
+DOMAIN-SUFFIX,threads.net
+DOMAIN-SUFFIX,vibes.ai
+DOMAIN-SUFFIX,wa.me
+DOMAIN-SUFFIX,whatsapp.com
+DOMAIN-SUFFIX,whatsapp.net

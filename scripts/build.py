@@ -21,6 +21,8 @@ import ipaddress
 import pathlib
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 
 import yaml
@@ -103,9 +105,26 @@ def normalize(line, source):
 
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "surge-rules-build"})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        return resp.read().decode("utf-8", errors="strict")
+    # Retry transient failures (network errors, HTTP 5xx/429) up to 3
+    # attempts total; other HTTP errors fail immediately.
+    delays = [5, 15]
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(
+                url, headers={"User-Agent": "surge-rules-build"})
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                return resp.read().decode("utf-8", errors="strict")
+        except urllib.error.HTTPError as e:
+            if e.code != 429 and e.code < 500:
+                raise
+            last = e
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            last = e
+        if attempt < len(delays):
+            print(f"fetch retry {attempt + 1}/2 for {url}: {last}",
+                  file=sys.stderr)
+            time.sleep(delays[attempt])
+    raise last
 
 
 def parse(text, source):

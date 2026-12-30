@@ -14,3 +14,8 @@ DOMAIN-SUFFIX,xiaojukeji.com
 # 域名不在 geosite-cn 但解析到腾讯云国内 IP）。Chatwoot 客服
 # 挂件后端，疑似某应用内嵌；按子域名后缀收录，不扩大到 ch2.one。
 DOMAIN-SUFFIX,chat.ch2.one
+
+# 2026-12-30 PT 站保号登录直连：SpringSunday 对未批准位置/VPN 登录会锁号，
+# M-Team 虽不限制 IP，一并直连保持登录 IP 为国内出口。
+DOMAIN-SUFFIX,springsunday.net
+DOMAIN-SUFFIX,m-team.cc
